@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: python3 wind_alert_RLR.py
+      - run: python3 wind_alert.py
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC_2 }}
           TEST: ${{ inputs.test }}
