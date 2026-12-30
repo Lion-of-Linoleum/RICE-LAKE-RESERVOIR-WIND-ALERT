@@ -15,7 +15,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v6
-      - run: python3 wind_alert.py
+      - name: Check secret is configured
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC_2 }}
+        run: |
+          if [ -z "$NTFY_TOPIC" ]; then
+            echo "Error: NTFY_TOPIC_2 secret is missing or empty." >&2
+            exit 1
+          fi
+      - name: Run wind alert
+        run: python3 -u wind_alert_RLR.py
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC_2 }}
           TEST: ${{ inputs.test }}
