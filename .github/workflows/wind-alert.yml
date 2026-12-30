@@ -17,5 +17,5 @@ jobs:
       - uses: actions/checkout@v6
       - run: python3 wind_alert_RLR.py
         env:
-          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC_2 }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
           TEST: ${{ inputs.test }}
