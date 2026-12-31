@@ -24,7 +24,7 @@ jobs:
             exit 1
           fi
       - name: Run wind alert
-        run: python3 -u wind_alert_RLR.py
+        run: python3 -u wind_alert_RL.py
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC_2 }}
           TEST: ${{ inputs.test }}
